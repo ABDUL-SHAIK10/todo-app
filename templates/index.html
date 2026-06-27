@@ -2,33 +2,41 @@
 <html>
 <head>
     <title>To-Do App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-<h2>To-Do List</h2>
+<div class="container">
 
-<form action="/add" method="POST">
-    <input type="text" name="title" placeholder="Task" required>
-    
-    <select name="priority">
-        <option>High</option>
-        <option>Medium</option>
-        <option>Low</option>
-    </select>
+    <h2>✨ To-Do List</h2>
 
-    <input type="date" name="deadline">
+    <form action="/add" method="POST">
+        <input type="text" name="title" placeholder="Enter your task..." required>
+        
+        <select name="priority">
+            <option value="High">🔥 High</option>
+            <option value="Medium">⚡ Medium</option>
+            <option value="Low">🌿 Low</option>
+        </select>
 
-    <button type="submit">Add Task</button>
-</form>
+        <input type="date" name="deadline">
 
-<ul>
-{% for task in tasks %}
-    <li>
-        {{ task.title }} - {{ task.priority }} - {{ task.deadline }}
-        <a href="/delete/{{ task.id }}">Delete</a>
-    </li>
-{% endfor %}
-</ul>
+        <button type="submit">➕ Add Task</button>
+    </form>
+
+    <ul>
+    {% for task in tasks %}
+        <li class="{{ task.priority }}">
+            <span>
+                {{ task.title }} <br>
+                <small>{{ task.deadline }}</small>
+            </span>
+            <a href="/delete/{{ task.id }}">❌</a>
+        </li>
+    {% endfor %}
+    </ul>
+
+</div>
 
 </body>
 </html>
